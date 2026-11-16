@@ -1,0 +1,19 @@
+{
+  "id": "fish_school",
+  "title": "School of Fish",
+  "description": "An interactive SVG school of fish that swims in a loop by default and chases your cursor or touch when you interact.",
+  "page": "/fish_school",
+  "region": "contentheader",
+  "edge": "bottom",
+  "html": "fish_school/fish_school.html",
+  "css": "fish_school/fish_school.css",
+  "js": [
+    "fish_school/fish_school.js"
+  ],
+  "settings": {
+    "count": 130,
+    "speed": 1.65,
+    "base_grey": 168,
+    "grey_jitter": 52
+  }
+}
