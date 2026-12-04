@@ -50,6 +50,7 @@
     <div id="content">
         <div class="listgrid">
             <p>This page is based on the live <code>/shrubs</code> shell and is intended as a local test surface for page modules. Load one with <code>?plugin=sample</code> or replace <code>sample</code> with your plugin folder name.</p>
+            <div id="plugin-list" style="display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;"></div>
         </div>
     </div>
 </div>
@@ -159,6 +160,46 @@
       await loadScript(scriptPath);
     }
   }
+
+  async function loadPluginList() {
+    const container = document.getElementById('plugin-list');
+    if (!container) {
+      return;
+    }
+
+    try {
+      const response = await fetch(new URL('./', window.location.href));
+      if (!response.ok) {
+        return;
+      }
+
+      const html = await response.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const ids = Array.from(doc.querySelectorAll('a[href]'))
+        .map((a) => a.getAttribute('href') || '')
+        .filter((href) => /^[a-z0-9][a-z0-9_-]*\/$/i.test(href))
+        .map((href) => href.slice(0, -1))
+        .sort((a, b) => a.localeCompare(b));
+
+      if (!ids.length) {
+        return;
+      }
+
+      ids.forEach((id) => {
+        const link = document.createElement('a');
+        link.href = '?plugin=' + encodeURIComponent(id);
+        link.textContent = id;
+        if (id === pluginId) {
+          link.style.fontWeight = 'bold';
+        }
+        container.appendChild(link);
+      });
+    } catch (error) {
+      // Directory listing unavailable; ignore silently.
+    }
+  }
+
+  loadPluginList();
 
   if (!pluginId) {
     return;

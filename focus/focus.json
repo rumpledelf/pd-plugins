@@ -1,0 +1,14 @@
+{
+  "id": "focus",
+  "title": "Focus",
+  "description": "Turn the focus dial to bring objects at different distances—from nearby wooden blocks to a cat, shrubs, trees, and distant hills—in and out of sharp focus.",
+  "page": "/focus",
+  "region": "contentheader",
+  "edge": "bottom",
+  "html": "focus/focus.html",
+  "css": "focus/focus.css",
+  "js": [
+    "focus/focus.js"
+  ],
+  "settings": {}
+}

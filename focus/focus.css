@@ -1,0 +1,57 @@
+#plugin_focus .focus-module {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+#plugin_focus .focus-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 196;
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+}
+
+#plugin_focus .focus-layer {
+  position: absolute;
+  left: -3.3333%;
+  top: -10.2041%;
+  width: 106.6667%;
+  height: 120.4082%;
+  display: block;
+  pointer-events: none;
+  will-change: filter;
+}
+
+#plugin_focus .focus-hud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+#plugin_focus .focus-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#plugin_focus #focus-dial {
+  flex: 0 1 220px;
+  min-width: 120px;
+  max-width: 100%;
+}
+
+#plugin_focus #focus-status {
+  flex-basis: 100%;
+  text-align: center;
+  margin: 0;
+}

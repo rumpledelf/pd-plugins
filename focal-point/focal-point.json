@@ -1,0 +1,14 @@
+{
+  "id": "focal-point",
+  "title": "Focal Point",
+  "description": "Move a magnifying glass to focus sunlight onto a dry leaf until the beam converges into a hot focal point and ignites it.",
+  "page": "/focal-point",
+  "region": "contentheader",
+  "edge": "bottom",
+  "html": "focal-point/focal-point.html",
+  "css": "focal-point/focal-point.css",
+  "js": [
+    "focal-point/focal-point.js"
+  ],
+  "settings": {}
+}

@@ -133,6 +133,9 @@ Add CSS only when the plugin needs:
 Unless explicitly requested otherwise, keep the plugin's visible UI within a
 maximum height of `250px`.
 
+Center constrained-width plugin containers horizontally (for example,
+`margin: 0 auto` when setting `max-width`), and center control rows to match.
+
 Default plugin backgrounds to transparent.
 
 Do not add plugin-local background fills unless the plugin has a real visual or
@@ -170,6 +173,21 @@ Do not re-declare by default:
 - input styling
 - generic site chrome
 
+## Canvas and SVG graphics
+
+The same visual restraint applies inside `<canvas>` and `<svg>` elements, not
+just to CSS chrome:
+
+- keep canvas and SVG backgrounds transparent by default; do not paint opaque
+  sky/ground rectangles, backdrops, or vignettes unless explicitly requested
+- use simple, flat geometric shapes rather than detailed, shaded, or
+  storybook-style illustrations
+- avoid decorative gradients and drop shadows
+- default to the documented host palette (`#0585BA`, `#64317B`, `#B7287E`,
+  `#4CAF50`, `#D97A00`, `#999999`) and pure greys (`white`, `whitesmoke`,
+  `gainsboro`, `#333333`); introduce additional colors only when the subject
+  genuinely needs them (for example, red for a flame)
+
 ## Host CSS assumptions
 
 These are explicit rules.
@@ -186,6 +204,7 @@ Background or fill utility classes:
 - `.purple`
 - `.magenta`
 - `.green`
+- `.orange`
 - `.grey`
 
 Text-color utility classes:
@@ -194,6 +213,7 @@ Text-color utility classes:
 - `.purpletext`
 - `.magentatext`
 - `.greentext`
+- `.orangetext`
 
 Current host utility values from `photodir/public/style/style.css`:
 
@@ -201,6 +221,7 @@ Current host utility values from `photodir/public/style/style.css`:
 - `.purple` / `.purpletext`: `#64317B`
 - `.magenta` / `.magentatext`: `#B7287E`
 - `.green` / `.greentext`: `#4CAF50`
+- `.orange` / `.orangetext`: `#D97A00`
 - `.grey`: `#999999`
 
 
@@ -273,3 +294,5 @@ Do not do these:
 - querying plugin elements with `document.querySelector(...)`
 - adding full-page markup to the HTML fragment
 - assuming the manifest fully defines production placement
+- painting opaque backdrops, gradients, or off-palette illustrations inside `<canvas>` or `<svg>`
+- leaving `max-width` plugin containers left-aligned instead of centered

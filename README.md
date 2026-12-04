@@ -36,12 +36,12 @@ Plugins in this repo are normally tested by loading them through
 editing a plugin.
 
 ```bash
-python3 -m http.server 8080
+python3 -m http.server 8081
 ```
 
-Then open one of these URLs in a browser:
+Then open one of these URLs in a browser (substituting another free port if needed):
 
-- `http://localhost:8080/plugin-tester.html?plugin=sample`
+- `http://localhost:8081/plugin-tester.html?plugin=sample`
 
 To test a new plugin, replace the `plugin=` value with the plugin folder name.
 

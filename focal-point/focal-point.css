@@ -1,0 +1,41 @@
+#plugin_focal-point .focal-point-module {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+#plugin_focal-point .focal-point-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 196;
+  touch-action: none;
+  cursor: grab;
+}
+
+#plugin_focal-point .focal-point-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+#plugin_focal-point .focal-point-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#plugin_focal-point #focal-point-height {
+  flex: 0 1 140px;
+  min-width: 100px;
+  max-width: 100%;
+}
+
+#plugin_focal-point #focal-point-status {
+  flex-basis: 100%;
+  text-align: center;
+  margin: 0;
+}
