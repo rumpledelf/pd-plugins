@@ -79,7 +79,7 @@
     { name: 'Germany', href: '/g/germany', color: '#855495' },
     { name: 'Ghana', href: '/g/ghana', color: '#D95804' },
     { name: 'Greece', href: '/g/greece', color: '#604991' },
-    { name: 'Greenland', href: '', color: '#00A89F' },
+    { name: 'Greenland', href: '/g/greenland', color: '#00A89F' },
     { name: 'Guatemala', href: '/g/guatemala', color: '#6FC9CB' },
     { name: 'Guinea', href: '/g/guinea', color: '#B85F07' },
     { name: 'Guinea-Bissau', href: '/g/guinea-bissau', color: '#FCA521' },
