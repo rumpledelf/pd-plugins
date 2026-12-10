@@ -1,0 +1,14 @@
+{
+  "id": "genetics",
+  "title": "Beetle Genetics",
+  "description": "Watch beetles roam and breed on their own, remove ones you do not want, and add random newcomers to selectively breed a colony with matching traits.",
+  "page": "/genetics",
+  "region": "contentheader",
+  "edge": "bottom",
+  "html": "genetics/genetics.html",
+  "css": "genetics/genetics.css",
+  "js": [
+    "genetics/genetics.js"
+  ],
+  "settings": {}
+}
