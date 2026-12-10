@@ -1,0 +1,14 @@
+{
+  "id": "continents",
+  "title": "Continents Globe",
+  "description": "Spin a globe of the world and choose a continent to open its dictionary page.",
+  "page": "/continents",
+  "region": "contentheader",
+  "edge": "bottom",
+  "html": "continents/continents.html",
+  "css": "continents/continents.css",
+  "js": [
+    "continents/continents.js"
+  ],
+  "settings": {}
+}

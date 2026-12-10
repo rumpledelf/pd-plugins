@@ -1,0 +1,71 @@
+#plugin_continents .continents-module {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+#plugin_continents .continents-globe-wrap {
+  position: relative;
+  width: 100%;
+}
+
+#plugin_continents #continents-canvas {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#plugin_continents .continents-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Same label as the US and Australian states maps */
+#plugin_continents .continents-tooltip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-width: 140px;
+  max-width: 240px;
+  padding: 10px 12px;
+  border: 1px solid gainsboro;
+  border-radius: 12px;
+  background: white;
+}
+
+#plugin_continents .continents-tooltip[hidden],
+#plugin_continents .continents-tooltip-link-row[hidden] {
+  display: none;
+}
+
+#plugin_continents .continents-tooltip-title,
+#plugin_continents .continents-tooltip-link-row,
+#plugin_continents .continents-hint {
+  margin: 0;
+}
+
+#plugin_continents .continents-tooltip-title {
+  font-weight: 700;
+}
+
+#plugin_continents .continents-tooltip-link-row {
+  margin-top: 4px;
+}
+
+#plugin_continents .continents-hint {
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  #plugin_continents .continents-tooltip {
+    position: static;
+    max-width: none;
+    margin-top: 12px;
+  }
+}

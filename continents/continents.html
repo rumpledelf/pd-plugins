@@ -1,0 +1,17 @@
+<div class="continents-module">
+  <div class="continents-controls">
+    <button type="button" id="continents-zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" id="continents-zoom-in" aria-label="Zoom in">+</button>
+    <button type="button" id="continents-reset">Reset</button>
+  </div>
+
+  <div class="continents-globe-wrap">
+    <canvas id="continents-canvas" width="180" height="180" tabindex="0" role="application" aria-label="World globe. Use the arrow keys to spin it, plus and minus to zoom, and Enter to open the continent in the middle."></canvas>
+    <div class="continents-tooltip" id="continents-tooltip" aria-live="polite" hidden>
+      <p class="continents-tooltip-title"></p>
+      <p class="continents-tooltip-link-row"><a class="continents-tooltip-link">Learn more</a></p>
+    </div>
+  </div>
+
+  <p class="continents-hint" aria-live="polite">Loading the world</p>
+</div>

@@ -1,0 +1,14 @@
+{
+  "id": "countries",
+  "title": "Countries Globe",
+  "description": "Spin a globe of the world, zoom in, and choose a country to open its dictionary page.",
+  "page": "/countries",
+  "region": "contentheader",
+  "edge": "bottom",
+  "html": "countries/countries.html",
+  "css": "countries/countries.css",
+  "js": [
+    "countries/countries.js"
+  ],
+  "settings": {}
+}

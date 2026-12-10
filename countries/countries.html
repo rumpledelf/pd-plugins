@@ -1,0 +1,17 @@
+<div class="countries-module">
+  <div class="countries-controls">
+    <button type="button" id="countries-zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" id="countries-zoom-in" aria-label="Zoom in">+</button>
+    <button type="button" id="countries-reset">Reset</button>
+  </div>
+
+  <div class="countries-globe-wrap">
+    <canvas id="countries-canvas" width="400" height="400" tabindex="0" role="application" aria-label="World globe. Use the arrow keys to spin it, plus and minus to zoom, and Enter to open the country in the middle."></canvas>
+    <div class="countries-tooltip" id="countries-tooltip" aria-live="polite" hidden>
+      <p class="countries-tooltip-title"></p>
+      <p class="countries-tooltip-link-row"><a class="countries-tooltip-link">Learn more</a></p>
+    </div>
+  </div>
+
+  <p class="countries-hint" aria-live="polite">Loading the world</p>
+</div>
