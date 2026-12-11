@@ -20,6 +20,7 @@ For work in this repo, treat these files as the local source of truth:
 
 Plugins in this repo are tested through `plugin-tester.html`.
 Do not modify `plugin-tester.html` as part of ordinary plugin work.
+When verifying a plugin visually, serve the repo over HTTP and use local headless Chrome (`google-chrome --headless --screenshot=...`) to inspect the rendered output in `plugin-tester.html` (including desktop and narrow mobile viewports) rather than assuming no browser is available.
 
 - Do not treat this repository as a starting point for broader product implementation. It exists to build or edit self-contained page plugins only.
 - Do not read, search, or inspect files in other plugin directories in this repository. Draw all layout, setup, and implementation patterns exclusively from the `sample/` folder, `STYLEGUIDE.md`, and `README.md`.

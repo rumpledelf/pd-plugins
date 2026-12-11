@@ -1,0 +1,14 @@
+{
+  "id": "bacteria",
+  "title": "Petri Dish Bacteria",
+  "description": "Watch bacteria divide and spread into colonies in a petri dish. Drop antibiotic discs to clear nearby cells and watch rare antibiotic-resistant mutants emerge.",
+  "page": "/bacteria",
+  "region": "contentheader",
+  "edge": "bottom",
+  "html": "bacteria/bacteria.html",
+  "css": "bacteria/bacteria.css",
+  "js": [
+    "bacteria/bacteria.js"
+  ],
+  "settings": {}
+}

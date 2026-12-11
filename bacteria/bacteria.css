@@ -1,0 +1,33 @@
+#plugin_bacteria .bacteria-module {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+#plugin_bacteria .bacteria-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 12px;
+  text-align: center;
+}
+
+#plugin_bacteria #bacteria-canvas {
+  display: block;
+  width: 196px;
+  height: 196px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#plugin_bacteria .bacteria-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
