@@ -1,0 +1,14 @@
+{
+  "id": "crystals",
+  "title": "Crystals",
+  "description": "Turn a glassy crystal cluster to see its facets sparkle. Adjust the crystal count, spread, and variation, or grow another in a new color.",
+  "page": "/c/crystal",
+  "region": "contentheader",
+  "edge": "bottom",
+  "html": "crystals/crystals.html",
+  "css": "crystals/crystals.css",
+  "js": [
+    "crystals/crystals.js"
+  ],
+  "settings": {}
+}
