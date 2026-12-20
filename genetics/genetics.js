@@ -254,7 +254,7 @@
       ctx.stroke();
       ctx.fillStyle = PALETTE.ink;
       ctx.beginPath();
-      ctx.arc(15.6 - pupilOffset, 5.2, 1.5, 0, Math.PI * 2);
+      ctx.arc(15.6 + pupilOffset, 5.2, 1.5, 0, Math.PI * 2);
       ctx.fill();
     } else {
       ctx.fillStyle = 'white';

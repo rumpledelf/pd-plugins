@@ -144,6 +144,20 @@ interaction requirement for one.
 Do not add plugin-local borders or decorative colors unless explicitly
 requested.
 
+Do not add a rectangular focus outline, ring, or grey box around a plugin,
+game board, canvas, SVG, or whole interactive playfield. This applies to both
+browser-default outlines on focusable playfields and plugin-defined focus CSS.
+
+Do not add or retain plugin-defined focus indicators on playfields or game
+elements, including `:focus-visible` cues. No replacement dotted/dashed lines,
+underlines, rings, stroke changes, opacity changes, or colour changes.
+When suppressing a playfield's default outline, do not add a replacement cue.
+This also applies to ordinary buttons, inputs, selects, textareas, and sliders:
+suppress their browser/host focus outlines, rings, shadows, and touch tap
+highlights with root-scoped CSS. Keep keyboard focus and keyboard operation;
+do not blur controls or remove tab stops to hide a focus effect. Other host
+form-control styling remains inherited.
+
 Do not add rounded corners (`border-radius`) on the outside of elements or root containers.
 
 If plugin-local colors are necessary and you are not using an explicit host
@@ -151,6 +165,12 @@ utility class, use only shades of pure grey.
 
 Do not invent warm neutrals, tinted blacks, off-whites, or custom accent
 colors.
+
+Do not add decorative shine, gloss streaks, glass glints, or specular gradients.
+Use flat artwork by default. A moving white mark is not a lighting model.
+Only add reflective highlights when explicitly requested and supported by
+consistent light direction, surface geometry, and object motion. Retain useful
+motion markings and grounding shadows; these are not shine effects.
 
 The default local grey palette here is:
 
@@ -223,6 +243,8 @@ Current host utility values from `photodir/public/style/style.css`:
 - `.green` / `.greentext`: `#4CAF50`
 - `.orange` / `.orangetext`: `#D97A00`
 - `.grey`: `#999999`
+- Site navy (host button hover background): `#003A61`. This is a palette
+  colour, not a `.navy` utility class.
 
 
 Do not infer host utility colors from unrelated plugin code or from browser
