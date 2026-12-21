@@ -4,11 +4,11 @@
   const START_POP = 8;
   const MAX_POP = 12;
   const WIN_MIN_POP = 6;
-  const COLOR_RANK = { B: 0, G: 1, O: 2 };
+  const COLOR_RANK = { B: 0, P: 1, O: 2 };
 
   const PALETTE = {
     blue: '#0585BA',
-    green: '#4CAF50',
+    purple: '#64317B',
     orange: '#D97A00',
     heart: '#B7287E',
     ink: '#333333',
@@ -42,7 +42,7 @@
   }
 
   function randomGenotype() {
-    const colorAlleles = ['B', 'G', 'O'];
+    const colorAlleles = ['B', 'P', 'O'];
     return makeGenotype(
       [randomItem(colorAlleles), randomItem(colorAlleles)],
       [Math.random() < 0.5 ? 'S' : 's', Math.random() < 0.5 ? 'S' : 's'],
@@ -64,8 +64,8 @@
     let color = 'orange';
     if (g.c[0] === 'B' || g.c[1] === 'B') {
       color = 'blue';
-    } else if (g.c[0] === 'G' || g.c[1] === 'G') {
-      color = 'green';
+    } else if (g.c[0] === 'P' || g.c[1] === 'P') {
+      color = 'purple';
     }
 
     return {
@@ -446,9 +446,9 @@
       // Ensure a lively mix of visible traits and hidden recessives at start
       const starters = [
         makeGenotype(['B', 'O'], ['S', 's'], ['H', 'h'], ['E', 'e']),
-        makeGenotype(['G', 'O'], ['s', 's'], ['H', 'h'], ['E', 'e']),
+        makeGenotype(['P', 'O'], ['s', 's'], ['H', 'h'], ['E', 'e']),
         makeGenotype(['O', 'O'], ['S', 's'], ['h', 'h'], ['E', 'e']),
-        makeGenotype(['B', 'G'], ['S', 's'], ['H', 'h'], ['e', 'e'])
+        makeGenotype(['B', 'P'], ['S', 's'], ['H', 'h'], ['e', 'e'])
       ];
 
       for (let i = 0; i < START_POP; i += 1) {
