@@ -1,0 +1,14 @@
+{
+  "id": "states-of-matter",
+  "title": "States of Matter",
+  "description": "Heat and cool a jar of water. Watch ice melt, water boil into steam, and steam condense and freeze again as you change the temperature around it.",
+  "page": "/m/melt",
+  "region": "contentheader",
+  "edge": "bottom",
+  "html": "states-of-matter/states-of-matter.html",
+  "css": "states-of-matter/states-of-matter.css",
+  "js": [
+    "states-of-matter/states-of-matter.js"
+  ],
+  "settings": {}
+}

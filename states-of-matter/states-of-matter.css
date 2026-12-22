@@ -1,0 +1,39 @@
+#plugin_states-of-matter .states-module {
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#plugin_states-of-matter .states-jar {
+  display: block;
+  height: 150px;
+  margin: 0 auto;
+}
+
+#plugin_states-of-matter .states-readout {
+  margin: 4px 0;
+}
+
+#plugin_states-of-matter .states-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+}
+
+#plugin_states-of-matter .states-control output {
+  min-width: 4em;
+  text-align: left;
+}
+
+#plugin_states-of-matter input:focus,
+#plugin_states-of-matter button:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+#plugin_states-of-matter input,
+#plugin_states-of-matter button {
+  -webkit-tap-highlight-color: transparent;
+}
