@@ -1,0 +1,32 @@
+#plugin_gravity .gravity-module {
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#plugin_gravity .gravity-scene {
+  display: block;
+  height: 360px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+#plugin_gravity .gravity-result {
+  margin: 4px 0;
+}
+
+#plugin_gravity .gravity-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+#plugin_gravity button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+#plugin_gravity button:focus {
+  outline: none;
+  box-shadow: none;
+}

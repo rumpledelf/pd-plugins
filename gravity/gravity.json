@@ -1,0 +1,14 @@
+{
+  "id": "gravity",
+  "title": "Gravity",
+  "description": "Drop a rock and a feather side by side. Then take the air out and drop them again to see them land together.",
+  "page": "/g/gravity",
+  "region": "contentheader",
+  "edge": "bottom",
+  "html": "gravity/gravity.html",
+  "css": "gravity/gravity.css",
+  "js": [
+    "gravity/gravity.js"
+  ],
+  "settings": {}
+}
