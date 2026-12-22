@@ -5,13 +5,17 @@
     const CONFIG = { layers: 5, openTime: 470, extractTime: 550, hopTime: 650, lowerTime: 480, closeTime: 400, lidLift: 112, lidSide: 92, lidAngle: 11, rimClearance: 8, hopHeight: 58 };
     const NS = "http://www.w3.org/2000/svg";
     const BASELINE = 286, CENTRE_X = 290, DOLL_TOP = 172, SPLIT_Y = -76;
+    // The waist is one ellipse. Everything that meets there follows its front edge.
+    const WAIST_RX = 52, WAIST_RY = 5, APRON_X = 37;
+    const APRON_Y = SPLIT_Y + WAIST_RY * Math.sqrt(1 - (APRON_X / WAIST_RX) ** 2);
+    const waistTo = (x, y) => `A${WAIST_RX} ${WAIST_RY} 0 0 1 ${x} ${y}`;
     const scaleFor = index => 1.04 - index * .13;
     const palettes = [
-      { shell: "#0585BA", dark: "#333333", accent: "#64317B", flower: "orange", leaf: "#4CAF50" },
-      { shell: "#4CAF50", dark: "#333333", accent: "#0585BA", flower: "#64317B", leaf: "#4CAF50" },
-      { shell: "#B7287E", dark: "#333333", accent: "#0585BA", flower: "#0585BA", leaf: "#4CAF50" },
-      { shell: "#64317B", dark: "#333333", accent: "#4CAF50", flower: "#4CAF50", leaf: "#4CAF50" },
-      { shell: "orange", dark: "#333333", accent: "#B7287E", flower: "#B7287E", leaf: "#4CAF50" }
+      { shell: "#0585BA", flower: "orange", centre: "#B7287E" },
+      { shell: "#4CAF50", flower: "#64317B", centre: "orange" },
+      { shell: "#B7287E", flower: "#0585BA", centre: "orange" },
+      { shell: "#64317B", flower: "orange", centre: "#B7287E" },
+      { shell: "orange", flower: "#B7287E", centre: "orange" }
     ];
     const stage = root.querySelector('.rd-stage'), loaderSvg = root.querySelector('svg');
     const defs = loaderSvg.querySelector('defs'), dollLayer = root.querySelector('.rd-dolls'), shadowLayer = root.querySelector('.rd-shadows'), hint = root.querySelector('.rd-hint');
@@ -39,19 +43,14 @@
         return node;
       }
 
-      function flowerMarkup(palette, variant) {
-        const rotate = variant % 2 ? 18 : 0;
+      function flowerMarkup(palette) {
+        const petals = [0, 72, 144, 216, 288].map(angle => `<circle cy="-9" r="7.5" transform="rotate(${angle})" />`).join("");
         return `
-          <g transform="translate(0 -42) rotate(${rotate})">
-            <g fill="${palette.flower}" stroke="rgba(51,51,51,.25)" stroke-width="1">
-              <ellipse cx="0" cy="-12" rx="8" ry="15" />
-              <ellipse cx="0" cy="12" rx="8" ry="15" />
-              <ellipse cx="-12" cy="0" rx="15" ry="8" />
-              <ellipse cx="12" cy="0" rx="15" ry="8" />
-            </g>
-            <circle cx="0" cy="0" r="7" fill="white" stroke="rgba(51,51,51,.25)" stroke-width="1" />
-            <path d="M-5 19 C-22 18 -25 31 -27 40 C-13 38 -5 31 -2 21" fill="${palette.leaf}" opacity=".95" />
-            <path d="M5 19 C22 18 25 31 27 40 C13 38 5 31 2 21" fill="${palette.leaf}" opacity=".95" />
+          <path d="M0 -44V-13" fill="none" stroke="#4CAF50" stroke-width="3" stroke-linecap="round" />
+          <path d="M0 -15C-4 -27 -14 -32 -25 -31C-23 -20 -13 -13 0 -15ZM0 -15C4 -27 14 -32 25 -31C23 -20 13 -13 0 -15Z" fill="#4CAF50" />
+          <g transform="translate(0 -47)">
+            <g fill="${palette.flower}">${petals}</g>
+            <circle r="5.5" fill="${palette.centre}" />
           </g>`;
       }
 
@@ -65,9 +64,9 @@
           class: "opening",
           cx: 0,
           cy: SPLIT_Y,
-          rx: 43,
-          ry: 9,
-          fill: palette.dark,
+          rx: WAIST_RX,
+          ry: WAIST_RY,
+          fill: "#333333",
           opacity: 0
         });
         const cap = svgElement("g", { class: "cap" });
@@ -77,35 +76,29 @@
           id: clipId,
           clipPathUnits: "userSpaceOnUse"
         });
-        const clipRect = svgElement("rect", {
-          x: -2000,
-          y: -2000,
-          width: 4000,
-          height: 4000
-        });
-        clipPath.appendChild(clipRect);
+        const clipShape = svgElement("path");
+        clipPath.appendChild(clipShape);
         defs.appendChild(clipPath);
 
         base.innerHTML = `
-          <path class="doll-shell" d="M-52 -76 C-57 -51 -48 -24 -30 -8 C-14 5 14 5 30 -8 C48 -24 57 -51 52 -76 Z" fill="${palette.shell}" />
-          <path d="M-31 -71 C-29 -46 -24 -23 0 -12 C24 -23 29 -46 31 -71 C18 -66 -18 -66 -31 -71 Z" fill="white" stroke="rgba(51,51,51,.22)" stroke-width="1.1" />
-          ${flowerMarkup(palette, index)}
-          <path class="fine-line" d="M-47 -75 Q0 -68 47 -75" />
+          <path class="doll-shell" d="M-52 -76 C-57 -51 -48 -24 -30 -8 C-14 5 14 5 30 -8 C48 -24 57 -51 52 -76 ${waistTo(-52, -76)} Z" fill="${palette.shell}" />
+          <path d="M${-APRON_X} ${APRON_Y} C-38 -42 -30 -9 0 -5 C30 -9 38 -42 ${APRON_X} ${APRON_Y} ${waistTo(-APRON_X, APRON_Y)} Z" fill="white" />
+          <path class="doll-shell" d="M52 -76 ${waistTo(-52, -76)}" fill="none" />
+          ${flowerMarkup(palette)}
         `;
 
         cap.innerHTML = `
-          <path class="doll-shell" d="M-52 -76 C-58 -110 -48 -153 -16 -170 C-7 -175 7 -175 16 -170 C48 -153 58 -110 52 -76 Z" fill="${palette.shell}" />
-          <path d="M-45 -126 C-39 -151 -23 -168 0 -172 C23 -168 39 -151 45 -126 C31 -137 19 -142 0 -142 C-19 -142 -31 -137 -45 -126 Z" fill="${palette.dark}" opacity=".56" />
-          <ellipse cx="0" cy="-127" rx="25" ry="29" fill="white" stroke="rgba(51,51,51,.20)" stroke-width="1" />
-          <path d="M-21 -139 Q0 -158 21 -139 Q11 -146 0 -143 Q-11 -146 -21 -139 Z" fill="#333333" opacity=".86" />
-          <path class="fine-line" d="M-13 -128 q4 -4 8 0 M5 -128 q4 -4 8 0" />
-          <circle cx="-9" cy="-127" r="1.6" fill="#333333" />
-          <circle cx="9" cy="-127" r="1.6" fill="#333333" />
-          <ellipse cx="-17" cy="-118" rx="5.5" ry="3.2" fill="#B7287E" opacity=".34" />
-          <ellipse cx="17" cy="-118" rx="5.5" ry="3.2" fill="#B7287E" opacity=".34" />
-          <path d="M-6 -114 Q0 -109 6 -114" fill="none" stroke="#B7287E" stroke-width="1.3" stroke-linecap="round" />
-          <path d="M-42 -96 C-28 -89 28 -89 42 -96 L49 -78 C28 -72 -28 -72 -49 -78 Z" fill="${palette.dark}" opacity=".58" />
-          <circle cx="0" cy="-87" r="5.5" fill="${palette.accent}" stroke="rgba(51,51,51,.22)" stroke-width="1" />
+          <path class="doll-shell" d="M-52 -76 C-58 -110 -48 -153 -16 -170 C-7 -175 7 -175 16 -170 C48 -153 58 -110 52 -76 ${waistTo(-52, -76)} Z" fill="${palette.shell}" />
+          <path d="M-49 -125 C-45 -148 -34 -161 -16 -170 C-7 -175 7 -175 16 -170 C34 -161 45 -148 49 -125 C40 -104 18 -95 0 -92 C-18 -95 -40 -104 -49 -125 Z" fill="${palette.flower}" />
+          <ellipse cx="0" cy="-127" rx="25" ry="29" fill="white" />
+          <path d="M-24.6 -132 C-22 -149 -12 -156 0 -156 C12 -156 22 -149 24.6 -132 C14 -134 4 -140 0 -147 C-4 -140 -14 -134 -24.6 -132 Z" fill="#333333" />
+          <circle cx="-9" cy="-124" r="2.3" fill="#333333" />
+          <circle cx="9" cy="-124" r="2.3" fill="#333333" />
+          <circle cx="-15" cy="-116" r="4" fill="#B7287E" opacity=".3" />
+          <circle cx="15" cy="-116" r="4" fill="#B7287E" opacity=".3" />
+          <path d="M-6 -113 Q0 -107 6 -113" fill="none" stroke="#B7287E" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M0 -91 C-5 -99 -17 -99 -21 -91 C-17 -82 -6 -83 0 -91 C5 -99 17 -99 21 -91 C17 -82 6 -83 0 -91 Z" fill="${palette.flower}" stroke="${palette.shell}" stroke-width="1.5" />
+          <circle cx="0" cy="-91" r="4.5" fill="${palette.centre}" />
         `;
 
         group.append(base, hole, cap);
@@ -122,7 +115,7 @@
         });
         shadowLayer.appendChild(shadow);
 
-        dolls.push({ wrapper, group, cap, hole, clipRect, clipId });
+        dolls.push({ wrapper, group, cap, hole, clipShape, clipId });
         shadows.push(shadow);
         state.push({
           x: CENTRE_X,
@@ -166,7 +159,7 @@
 
       function renderOne(index) {
         const s = state[index];
-        const { wrapper, group, cap, hole, clipRect, clipId } = dolls[index];
+        const { wrapper, group, cap, hole, clipShape, clipId } = dolls[index];
         group.setAttribute(
           "transform",
           `translate(${s.x.toFixed(2)} ${s.y.toFixed(2)}) rotate(${s.tilt.toFixed(2)}) scale(${s.scale})`
@@ -182,13 +175,14 @@
           "transform",
           `translate(${side.toFixed(2)} ${lift.toFixed(2)}) rotate(${angle.toFixed(2)} 0 ${SPLIT_Y})`
         );
-        hole.setAttribute("opacity", clamp(s.capOpen).toFixed(3));
+        hole.setAttribute("opacity", s.capOpen > 0 ? 1 : 0);
 
         if (s.clipY === null) {
           wrapper.removeAttribute("clip-path");
         } else {
           wrapper.setAttribute("clip-path", `url(#${clipId})`);
-          clipRect.setAttribute("height", Math.max(0, s.clipY + 2000).toFixed(2));
+          const parent = state[index - 1], rx = WAIST_RX * parent.scale, ry = WAIST_RY * parent.scale - .6; // Stop just short, so the rim line shows.
+          clipShape.setAttribute("d", `M-2000 -2000H2000V${s.clipY}H${parent.x + rx}A${rx} ${ry} 0 0 1 ${parent.x - rx} ${s.clipY}H-2000Z`);
         }
 
         const shadowWidth = 47 * s.scale * s.shadowScale;
@@ -269,7 +263,7 @@
         const parentX = state[parentIndex].x;
         const startY = insideY(parentIndex, childIndex);
         const targetY = clearY(parentIndex);
-        const clippingY = rimY(parentIndex) + 1;
+        const clippingY = rimY(parentIndex);
 
         Object.assign(child, {
           x: parentX,
@@ -371,7 +365,7 @@
         const child = state[childIndex];
         const startY = clearY(parentIndex);
         const targetY = insideY(parentIndex, childIndex);
-        const clippingY = rimY(parentIndex) + 1;
+        const clippingY = rimY(parentIndex);
 
         setClip(childIndex, clippingY);
         renderOne(childIndex);
