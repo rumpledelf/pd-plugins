@@ -12,6 +12,6 @@
   ],
   "settings": {
     "label": "Type something",
-    "button_text": "Show it"
+    "button-text": "Show it"
   }
 }

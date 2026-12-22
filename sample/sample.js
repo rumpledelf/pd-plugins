@@ -24,8 +24,8 @@
       label.textContent = settings.label;
     }
 
-    if (button && settings.button_text) {
-      button.textContent = settings.button_text;
+    if (button && settings['button-text']) {
+      button.textContent = settings['button-text'];
     }
 
     if (!input || !button || !result) {

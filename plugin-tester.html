@@ -143,6 +143,8 @@
     }
 
     const plugin = await response.json();
+    // Like a live placement: the URL's settings go over the manifest's.
+    plugin.settings = Object.assign({}, plugin.settings, JSON.parse(params.get('settings') || '{}'));
 
     if (plugin.css) {
       loadCss(plugin.css);

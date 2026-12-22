@@ -9,7 +9,8 @@ Use it literally. Do not infer extra host behavior that is not written here.
 When creating a new plugin:
 
 1. Copy `sample/`.
-2. Rename the folder to the new plugin id.
+2. Rename the folder to the new plugin id. Use hyphens between words, not
+   underscores.
 3. Rename `sample.json`, `sample.html`, `sample.css`, and `sample.js` to match
    the new plugin id.
 4. Edit the copied files.
@@ -306,6 +307,44 @@ The host uses `description` to emit structured metadata for each embedded
 activity. Keep it accurate for games, demonstrations, maps, and tools alike.
 Do not add plugin-local JSON-LD or hidden SEO copy to the HTML fragment.
 
+## Settings
+
+Settings let one plugin open differently on different pages. Use them instead
+of making near-identical copies of a plugin.
+
+Most plugins need none. Add a setting only when pages are about dramatically
+different things, such as a triangle or a circle, or a ruby or a diamond. Do
+not add one just to change the starting position of something the visitor can
+easily change, such as a temperature slider.
+
+They come from two places:
+
+- `settings` in the manifest holds the plugin's defaults
+- each placement on the host site can carry its own JSON object, such as
+  `{"shape": "circle"}`
+
+The host lays the placement's settings over the manifest's, one top-level key
+at a time. A key the placement sets replaces the manifest's value completely,
+including nested objects and arrays. Every other key keeps its default. The
+result arrives in `data-plugin-settings`.
+
+In the plugin:
+
+- read settings once at boot with `parseSettings(root)`, shown above
+- treat every setting as optional, and open sensibly when there are none
+- check values against what the plugin supports, and ignore anything unknown
+- never insert a setting as HTML; use `textContent`
+- use short lowercase names, with hyphens between words, not underscores:
+  `shape`, `button-text`
+- keep names and values stable once used, because live placements store them
+
+Settings are for whoever places the plugin. They set its starting state, and
+visitors can still change it with the normal controls. Do not add visitor
+controls for a setting unless asked.
+
+List each setting in the plugin's own `README.md`, with its allowed values, its
+default and an example. `area/README.md` does this for `shape`.
+
 ## Common mistakes
 
 Do not do these:
@@ -317,4 +356,5 @@ Do not do these:
 - adding full-page markup to the HTML fragment
 - assuming the manifest fully defines production placement
 - painting opaque backdrops, gradients, or off-palette illustrations inside `<canvas>` or `<svg>`
+- copying a plugin to change how it opens, when a setting would do
 - leaving `max-width` plugin containers left-aligned instead of centered

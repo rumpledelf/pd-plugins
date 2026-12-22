@@ -18,6 +18,11 @@ For work in this repo, treat these files as the local source of truth:
 - `STYLEGUIDE.md` for host-contract and styling rules
 - `README.md` for repository layout and local testing
 
+Most plugins need no settings. When pages are about dramatically different
+things, such as a triangle or a circle, use a setting rather than making a
+second plugin. Follow "Settings" in `STYLEGUIDE.md`, and
+list the plugin's settings in its own README.
+
 Plugins in this repo are tested through `plugin-tester.html`.
 Do not modify `plugin-tester.html` as part of ordinary plugin work.
 When verifying a plugin visually, serve the repo over HTTP and use local headless Chrome (`google-chrome --headless --screenshot=...`) to inspect the rendered output in `plugin-tester.html` (including desktop and narrow mobile viewports) rather than assuming no browser is available.

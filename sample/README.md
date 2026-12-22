@@ -17,7 +17,8 @@ This sample shows:
 - the expected manifest shape
 - fragment-only HTML
 - root-scoped JavaScript boot
-- optional settings parsing
+- optional settings parsing, with defaults in the manifest (`label` and
+  `button-text`)
 - minimal layout-only CSS
 - inherited host styling for form controls
 - text color utilities used on result text only
