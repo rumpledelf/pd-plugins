@@ -1,0 +1,27 @@
+#plugin_float-sink .float-module {
+  max-width: 360px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#plugin_float-sink .float-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#plugin_float-sink .float-result {
+  margin: 4px 0;
+}
+
+#plugin_float-sink [data-object] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#plugin_float-sink [data-object]:focus {
+  outline: none;
+}

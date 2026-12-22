@@ -1,0 +1,14 @@
+{
+  "id": "float-sink",
+  "title": "Float or Sink",
+  "description": "Drop a cork, an apple, ice, a rock and a coin into a tank of water. See which ones float, how deep they sit, and which ones sink.",
+  "page": "/f/float",
+  "region": "contentheader",
+  "edge": "bottom",
+  "html": "float-sink/float-sink.html",
+  "css": "float-sink/float-sink.css",
+  "js": [
+    "float-sink/float-sink.js"
+  ],
+  "settings": {}
+}
