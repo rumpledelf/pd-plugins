@@ -9,7 +9,15 @@
     if (!svg || !layer || !message || !shuffleButton) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const NS = 'http://www.w3.org/2000/svg';
-    const colors = ['#0585BA', '#64317B', '#B7287E', '#4CAF50', '#0585BA'];
+    // Smallest to largest, matching the dolls in russian-doll.
+    const palettes = [
+      { shell: 'orange', flower: '#B7287E', centre: 'orange' },
+      { shell: '#64317B', flower: 'orange', centre: '#B7287E' },
+      { shell: '#B7287E', flower: '#0585BA', centre: 'orange' },
+      { shell: '#4CAF50', flower: '#64317B', centre: 'orange' },
+      { shell: '#0585BA', flower: 'orange', centre: '#B7287E' }
+    ];
+    const petals = [0, 72, 144, 216, 288].map(angle => `<circle cy="-9" r="7.5" transform="rotate(${angle})"/>`).join('');
     const names = ['Smallest', 'Small', 'Middle-sized', 'Large', 'Largest'];
     let order = [2, 0, 4, 1, 3];
     let held = null, before = null, pointer = null;
@@ -32,30 +40,23 @@
       const shadow = element('ellipse', { cx: slotX(order.indexOf(i)), cy: 189, rx: dollWidth(i) * .34, ry: 4, fill: '#333333', opacity: '.10' });
       root.querySelector('.sort-slots').append(shadow);
       const group = element('g', { class: 'sort-doll', tabindex: 0, role: 'button', 'aria-describedby': 'sort-help', 'aria-pressed': 'false', 'data-size': i });
-      const shell = i === 0 ? 'orange' : colors[i], accent = colors[(i + 2) % 5];
-      const flower = i === 3 ? '#64317B' : i === 4 ? 'orange' : accent;
+      const { shell, flower, centre } = palettes[i];
       group.innerHTML = `
         <g class="sort-art" transform="scale(${.52 + i * .13})">
-          <path class="sort-focus" d="M-34 10 Q0 17 34 10"/>
           <path class="sort-shell" d="M-52 -76 C-58 -110 -48 -153 -16 -170 C-7 -175 7 -175 16 -170 C48 -153 58 -110 52 -76 C57 -51 48 -24 30 -8 C14 5 -14 5 -30 -8 C-48 -24 -57 -51 -52 -76Z" fill="${shell}"/>
-          <path d="M-45 -126 C-39 -151 -23 -168 0 -172 C23 -168 39 -151 45 -126 C31 -137 19 -142 0 -142 C-19 -142 -31 -137 -45 -126Z" fill="#333333" opacity=".28"/>
-          <ellipse cx="0" cy="-127" rx="25" ry="29" fill="url(#sort-face)"/>
-          <path d="M-21 -139 Q0 -158 21 -139 Q11 -146 0 -143 Q-11 -146 -21 -139Z" fill="#333333"/>
-          <path class="sort-line" d="M-13 -128 q4 -4 8 0 M5 -128 q4 -4 8 0"/>
-          <circle cx="-9" cy="-127" r="1.6" fill="#333333"/><circle cx="9" cy="-127" r="1.6" fill="#333333"/>
-          <ellipse cx="-17" cy="-118" rx="5.5" ry="3.2" fill="#B7287E" opacity=".25"/><ellipse cx="17" cy="-118" rx="5.5" ry="3.2" fill="#B7287E" opacity=".25"/>
-          <path d="M-6 -114 Q0 -109 6 -114" fill="none" stroke="#B7287E" stroke-width="1.3" stroke-linecap="round"/>
-          <path d="M-42 -96 C-28 -89 28 -89 42 -96 L49 -78 C28 -72 -28 -72 -49 -78Z" fill="#333333" opacity=".3"/>
-          <circle cx="0" cy="-87" r="5.5" fill="${accent}"/>
-          <path d="M-41 -91 C-22 -85 22 -85 41 -91" fill="none" stroke="white" opacity=".35" stroke-width="3" stroke-linecap="round"/>
-          <path d="M-31 -71 C-29 -46 -24 -23 0 -12 C24 -23 29 -46 31 -71 C18 -66 -18 -66 -31 -71Z" fill="url(#sort-apron)"/>
-          <g transform="translate(0 -42) rotate(${i % 2 ? 18 : 0})">
-            <g fill="${flower}"><ellipse cy="-12" rx="8" ry="15"/><ellipse cy="12" rx="8" ry="15"/><ellipse cx="-12" rx="15" ry="8"/><ellipse cx="12" rx="15" ry="8"/></g>
-            <circle r="7" fill="white"/>
-            <path d="M-5 19 C-22 18 -25 31 -27 40 C-13 38 -5 31 -2 21 M5 19 C22 18 25 31 27 40 C13 38 5 31 2 21" fill="#4CAF50"/>
-          </g>
-          <path class="sort-line" d="M-47 -75 Q0 -68 47 -75"/>
-          <path d="M-41 -63 C-25 -58 25 -58 41 -63" fill="none" stroke="white" opacity=".24" stroke-width="3" stroke-linecap="round"/>
+          <path d="M-49 -125 C-45 -148 -34 -161 -16 -170 C-7 -175 7 -175 16 -170 C34 -161 45 -148 49 -125 C40 -104 18 -95 0 -92 C-18 -95 -40 -104 -49 -125Z" fill="${flower}"/>
+          <ellipse cx="0" cy="-127" rx="25" ry="29" fill="white"/>
+          <path d="M-24.6 -132 C-22 -149 -12 -156 0 -156 C12 -156 22 -149 24.6 -132 C14 -134 4 -140 0 -147 C-4 -140 -14 -134 -24.6 -132Z" fill="#333333"/>
+          <circle cx="-9" cy="-124" r="2.3" fill="#333333"/><circle cx="9" cy="-124" r="2.3" fill="#333333"/>
+          <circle cx="-15" cy="-116" r="4" fill="#B7287E" opacity=".3"/><circle cx="15" cy="-116" r="4" fill="#B7287E" opacity=".3"/>
+          <path d="M-6 -113 Q0 -107 6 -113" fill="none" stroke="#B7287E" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M0 -91 C-5 -99 -17 -99 -21 -91 C-17 -82 -6 -83 0 -91 C5 -99 17 -99 21 -91 C17 -82 6 -83 0 -91Z" fill="${flower}" stroke="${shell}" stroke-width="1.5"/>
+          <circle cx="0" cy="-91" r="4.5" fill="${centre}"/>
+          <path d="M-37 -72.49 C-38 -42 -30 -9 0 -5 C30 -9 38 -42 37 -72.49 A52 5 0 0 1 -37 -72.49Z" fill="white"/>
+          <path class="sort-line" d="M52 -76 A52 5 0 0 1 -52 -76"/>
+          <path d="M0 -44V-13" fill="none" stroke="#4CAF50" stroke-width="3" stroke-linecap="round"/>
+          <path d="M0 -15C-4 -27 -14 -32 -25 -31C-23 -20 -13 -13 0 -15ZM0 -15C4 -27 14 -32 25 -31C23 -20 13 -13 0 -15Z" fill="#4CAF50"/>
+          <g transform="translate(0 -47)"><g fill="${flower}">${petals}</g><circle r="5.5" fill="${centre}"/></g>
         </g>`;
       layer.append(group);
       dolls.push({ group, shadow, x: slotX(order.indexOf(i)), y: 186 });
