@@ -1,4 +1,12 @@
 (function () {
+  function parseSettings(root) {
+    try {
+      return JSON.parse(root.dataset.pluginSettings || '{}');
+    } catch (error) {
+      return {};
+    }
+  }
+
   function boot(root) {
     if (!root || root.dataset.pluginBooted === 'true') return;
     root.dataset.pluginBooted = 'true';
@@ -71,7 +79,11 @@
       if (preview) preview.setAttribute('aria-label', descriptions[shape] + ' Diagram not to scale.');
       calculated = false; result.textContent = '';
     }
-    root.querySelectorAll('input[name="area-shape"]').forEach(function (radio) { radio.addEventListener('change', setShape); });
+    const settings = parseSettings(root);
+    root.querySelectorAll('input[name="area-shape"]').forEach(function (radio) {
+      if (radio.value === settings.shape) radio.checked = true;
+      radio.addEventListener('change', setShape);
+    });
     unitSelect.addEventListener('change', function () {
       const next = unitSelect.value;
       if (!Object.prototype.hasOwnProperty.call(factors, next)) { unitSelect.value = unit; return; }

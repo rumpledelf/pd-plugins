@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-function harness(){
+function harness(settings){
   class Node {
     constructor(){this.value='';this.dataset={};this.events={};this.attrs={};this.style={};this.textContent='';}
     addEventListener(k,f){this.events[k]=f;}
@@ -21,7 +21,8 @@ function harness(){
   const radios=['rectangle','triangle','circle'].map(value=>Object.assign(new Node(),{value}));
   const diagrams=radios.map(r=>{const n=new Node();n.dataset.diagram=r.value;return n;});
   let selected=radios[0];
-  const root={dataset:{},querySelector(s){
+  for(const r of radios)Object.defineProperty(r,'checked',{set(on){if(on)selected=r;}});
+  const root={dataset:settings?{pluginSettings:JSON.stringify(settings)}:{},querySelector(s){
     return {'.measurement-module':form,'.measurement-units select':units,'.measurement-result':result,'.measurement-preview':preview}[s]||selected;
   },querySelectorAll(s){
     if(s==='[data-field]')return Object.values(rows).map(f=>f.row);
@@ -46,6 +47,12 @@ test('rectangle, triangle and circle results have at most two decimal places',()
   assert.equal(h.calculate(),'Area: 3.14 cm²');
   h.set('radius',2);assert.equal(h.result.textContent,'');
   assert.equal(h.calculate(),'Area: 12.57 cm²');
+});
+test('the shape setting picks the starting shape, and unknown shapes are ignored',()=>{
+  const shown=h=>h.diagrams.filter(n=>!('hidden' in n.attrs)).map(n=>n.dataset.diagram);
+  assert.deepEqual(shown(harness()),['rectangle']);
+  assert.deepEqual(shown(harness({shape:'circle'})),['circle']);
+  assert.deepEqual(shown(harness({shape:'blob'})),['rectangle']);
 });
 test('unit conversion keeps canonical precision, independent of rounded area display',()=>{
   const h=harness();h.shape('circle');h.set('radius',1);h.calculate();
