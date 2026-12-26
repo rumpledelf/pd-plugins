@@ -55,7 +55,7 @@
         abbr: 'QLD',
         capital: 'Brisbane',
         href: '/b/brisbane',
-        color: '#4CAF50'
+        color: 'var(--green)'
       },
       {
         id: 'nsw',

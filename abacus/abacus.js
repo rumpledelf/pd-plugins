@@ -7,7 +7,7 @@
     const ns = 'http://www.w3.org/2000/svg';
     const names = ['Thousands', 'Hundreds', 'Tens', 'Ones'];
     const places = [1000, 100, 10, 1];
-    const colours = ['#64317B', '#0585BA', '#B7287E', '#4CAF50'];
+    const colours = ['#64317B', '#0585BA', '#B7287E', 'var(--green)'];
     const columns = places.map(() => ({ upper: false, lower: 0, beads: [] }));
     const hint = root.querySelector('.abacus-hint');
     const totalEl = root.querySelector('.abacus-total');

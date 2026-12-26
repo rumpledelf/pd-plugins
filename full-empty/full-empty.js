@@ -27,7 +27,7 @@
       svg('path', {d:'M0 -8Q-12 -16 -13 -3Q-13 11 -3 13Q0 10 3 13Q13 11 13 -3Q12 -16 0 -8', fill:'#B7287E',stroke:'#333333','stroke-width':1},g);
       svg('ellipse', {cx:-6,cy:-2,rx:3,ry:6,fill:'orange',opacity:.45,transform:'rotate(15 -6 -2)'},g);
       svg('path', {d:'M0 -9Q0 -16 4 -18',fill:'none',stroke:'#333333','stroke-width':2},g);
-      svg('path', {d:'M2 -12Q5 -23 13 -18Q11 -11 2 -12',fill:'#4CAF50'},g);
+      svg('path', {d:'M2 -12Q5 -23 13 -18Q11 -11 2 -12',fill:'var(--green)'},g);
       return g;
     }
     function position(f) {

@@ -205,7 +205,7 @@ just to CSS chrome:
   storybook-style illustrations
 - avoid decorative gradients and drop shadows
 - default to the documented host palette (`#0585BA`, `#64317B`, `#B7287E`,
-  `#4CAF50`, `#D97A00`, `#999999`) and pure greys (`white`, `whitesmoke`,
+  `var(--green)`, `#D97A00`, `#999999`) and pure greys (`white`, `whitesmoke`,
   `gainsboro`, `#333333`); introduce additional colors only when the subject
   genuinely needs them (for example, red for a flame)
 
@@ -241,12 +241,17 @@ Current host utility values from `photodir/public/style/style.css`:
 - `.blue` / `.bluetext`: `#0585BA`
 - `.purple` / `.purpletext`: `#64317B`
 - `.magenta` / `.magentatext`: `#B7287E`
-- `.green` / `.greentext`: `#4CAF50`
+- `.green` / `.greentext`: `var(--green)`, currently `#047500`
 - `.orange` / `.orangetext`: `#D97A00`
-- `.grey`: `#999999`
+- `.grey`: `var(--grey)`, currently `#707070`. Use `#999999` for grey lines and
+  shapes in artwork.
 - Site navy (host button hover background): `#003A61`. This is a palette
   colour, not a `.navy` utility class.
 
+
+Use `var(--green)` for green in CSS and SVG, never a typed-in hex value. Canvas
+cannot use `var()`, so read it once with
+`getComputedStyle(document.documentElement).getPropertyValue('--green').trim()`.
 
 Do not infer host utility colors from unrelated plugin code or from browser
 defaults.

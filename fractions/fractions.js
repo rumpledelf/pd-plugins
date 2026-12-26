@@ -192,12 +192,12 @@
         });
         toppingsGroup.appendChild(olive);
       } else if (t.type === 2) {
-        // Site-green capsicum thick arc (#4CAF50) with randomized rotation angle
+        // Site-green capsicum thick arc (var(--green)) with randomized rotation angle
         const rotationAngle = (t.angle * (180 / Math.PI) + 45) % 360;
         const path = createSVGElement('path', {
           d: `M ${(t.cx - 7).toFixed(1)} ${(t.cy - 2).toFixed(1)} A 9 9 0 0 1 ${(t.cx + 7).toFixed(1)} ${(t.cy + 3).toFixed(1)}`,
           fill: 'none',
-          stroke: '#4CAF50',
+          stroke: 'var(--green)',
           'stroke-width': '3.5',
           'stroke-linecap': 'round',
           transform: `rotate(${rotationAngle.toFixed(1)} ${t.cx.toFixed(1)} ${t.cy.toFixed(1)})`

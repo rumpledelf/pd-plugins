@@ -14,7 +14,7 @@
       { shell: 'orange', flower: '#B7287E', centre: 'orange' },
       { shell: '#64317B', flower: 'orange', centre: '#B7287E' },
       { shell: '#B7287E', flower: '#0585BA', centre: 'orange' },
-      { shell: '#4CAF50', flower: '#64317B', centre: 'orange' },
+      { shell: 'var(--green)', flower: '#64317B', centre: 'orange' },
       { shell: '#0585BA', flower: 'orange', centre: '#B7287E' }
     ];
     const petals = [0, 72, 144, 216, 288].map(angle => `<circle cy="-9" r="7.5" transform="rotate(${angle})"/>`).join('');
@@ -54,8 +54,8 @@
           <circle cx="0" cy="-91" r="4.5" fill="${centre}"/>
           <path d="M-37 -72.49 C-38 -42 -30 -9 0 -5 C30 -9 38 -42 37 -72.49 A52 5 0 0 1 -37 -72.49Z" fill="white"/>
           <path class="sort-line" d="M52 -76 A52 5 0 0 1 -52 -76"/>
-          <path d="M0 -44V-13" fill="none" stroke="#4CAF50" stroke-width="3" stroke-linecap="round"/>
-          <path d="M0 -15C-4 -27 -14 -32 -25 -31C-23 -20 -13 -13 0 -15ZM0 -15C4 -27 14 -32 25 -31C23 -20 13 -13 0 -15Z" fill="#4CAF50"/>
+          <path d="M0 -44V-13" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M0 -15C-4 -27 -14 -32 -25 -31C-23 -20 -13 -13 0 -15ZM0 -15C4 -27 14 -32 25 -31C23 -20 13 -13 0 -15Z" fill="var(--green)"/>
           <g transform="translate(0 -47)"><g fill="${flower}">${petals}</g><circle r="5.5" fill="${centre}"/></g>
         </g>`;
       layer.append(group);

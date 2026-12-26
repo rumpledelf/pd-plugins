@@ -133,7 +133,7 @@
 }
 
 #plugin_lever .status-balanced {
-  color: #4CAF50;
+  color: var(--green);
 }
 
 #plugin_lever .status-unbalanced {

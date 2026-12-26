@@ -118,7 +118,7 @@
       circles.forEach((circle, idx) => {
         if (idx === s) {
           circle.setAttribute('r', '8');
-          circle.style.fill = '#4CAF50';
+          circle.style.fill = 'var(--green)';
           circle.style.stroke = '#ffffff';
           circle.style.strokeWidth = '2px';
         } else {

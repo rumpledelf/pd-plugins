@@ -1,4 +1,5 @@
 (function () {
+  const GREEN = getComputedStyle(document.documentElement).getPropertyValue('--green').trim(); // canvas can't use var()
   const SIZE = 196;
   const CX = SIZE / 2;
   const CY = SIZE / 2;
@@ -9,7 +10,7 @@
   const MUTATION_CHANCE = 0.035;
 
   const STRAIN_COLORS = [
-    '#4CAF50', // green
+    GREEN, // green
     '#0585BA', // blue
     '#D97A00', // orange
     '#64317B'  // purple

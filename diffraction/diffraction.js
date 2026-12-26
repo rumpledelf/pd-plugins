@@ -1,4 +1,5 @@
 (function () {
+  const GREEN = getComputedStyle(document.documentElement).getPropertyValue('--green').trim(); // canvas can't use var()
   function boot(root) {
     if (!root || root.dataset.pluginBooted === 'true') return;
     root.dataset.pluginBooted = 'true';
@@ -36,14 +37,14 @@
       ctx.fillStyle = 'rgba(76,175,80,.07)'; ctx.fillRect(12, 38, 135, 111);
       const shift = reduced.matches ? 0 : (now / 45) % 25;
       for (let x = 15 + shift; x < 138; x += 25) line(x, 41, x, 146, 'rgba(76,175,80,.45)', 1.5);
-      line(18, center, 116, center, '#4CAF50', 2);
-      ctx.beginPath(); ctx.moveTo(117, center); ctx.lineTo(109, center - 4); ctx.lineTo(109, center + 4); ctx.closePath(); ctx.fillStyle = '#4CAF50'; ctx.fill();
+      line(18, center, 116, center, GREEN, 2);
+      ctx.beginPath(); ctx.moveTo(117, center); ctx.lineTo(109, center - 4); ctx.lineTo(109, center + 4); ctx.closePath(); ctx.fillStyle = GREEN; ctx.fill();
       ctx.fillStyle = '#333333'; ctx.fillRect(146, 34, 8, 118);
       const pitch = d * 2.5, opening = a * 2.5;
       for (let n = -2; n <= 2; n++) {
         const y = center + n * pitch;
         ctx.clearRect(145, y - opening / 2, 10, opening);
-        line(146, y, 154, y, '#4CAF50', Math.max(1, opening));
+        line(146, y, 154, y, GREEN, Math.max(1, opening));
       }
       // Show the directions of the principal maxima, including suppression
       // by the finite slit-width envelope (missing orders).

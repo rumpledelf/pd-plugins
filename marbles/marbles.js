@@ -6,7 +6,7 @@
     if (!stage) return;
     const q = name => root.querySelector('.marbles-' + name);
     const ns = 'http://www.w3.org/2000/svg';
-    const palette = ['orange', '#0585BA', '#64317B', '#B7287E', '#4CAF50', '#0585BA', '#64317B', '#B7287E'];
+    const palette = ['orange', '#0585BA', '#64317B', '#B7287E', 'var(--green)', '#0585BA', '#64317B', '#B7287E'];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let world = P.createWorld(), rim = Math.PI / 2, angle = -Math.PI / 2;
     let moving = false, gesture = null, key = null, chargeStart = 0, frame = 0, last = 0, restStart = null, lastCount = -1, winStart = 0, scoreTimer = 0;

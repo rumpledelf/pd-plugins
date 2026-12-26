@@ -1,4 +1,5 @@
 (function () {
+  const GREEN = getComputedStyle(document.documentElement).getPropertyValue('--green').trim(); // canvas can't use var()
   const WEDGE=Math.PI/6,CHAMBER=101;
   function contain(p){
     // Plastic shapes can partly overlap, but their centers cannot pile up.
@@ -51,7 +52,7 @@
     if(!ctx)return;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
     const SIZE=440,CENTRE=220,RADIUS=208,ANGLE=Math.PI/6,TEXTURE=256;
-    const colours=['#0585BA','#64317B','#B7287E','#4CAF50','orange'];
+    const colours=['#0585BA','#64317B','#B7287E',GREEN,'orange'];
     const source=document.createElement('canvas');source.width=source.height=TEXTURE;
     const painter=source.getContext('2d',{willReadFrequently:true});
     const output=ctx.createImageData(SIZE,SIZE),outWords=new Uint32Array(output.data.buffer),lookup=new Int32Array(SIZE*SIZE);

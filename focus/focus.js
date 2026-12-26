@@ -1,4 +1,5 @@
 (function () {
+  const GREEN = getComputedStyle(document.documentElement).getPropertyValue('--green').trim(); // canvas can't use var()
   function parseSettings(root) {
     try {
       return JSON.parse(root.dataset.pluginSettings || '{}');
@@ -156,7 +157,7 @@
         ctx.lineTo(14, -48);
         ctx.stroke();
 
-        ctx.fillStyle = '#4CAF50';
+        ctx.fillStyle = GREEN;
         ctx.beginPath();
         ctx.arc(0, -64, 22, 0, Math.PI * 2);
         ctx.arc(-18, -54, 16, 0, Math.PI * 2);
@@ -212,7 +213,7 @@
       ctx.stroke();
 
       function shrub(x, y, r, blossomColor) {
-        ctx.fillStyle = '#4CAF50';
+        ctx.fillStyle = GREEN;
         ctx.beginPath();
         ctx.arc(x, y, r, Math.PI, 0);
         ctx.arc(x - r * 0.72, y, r * 0.72, Math.PI, 0);

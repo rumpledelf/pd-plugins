@@ -5,7 +5,7 @@
     const svg=root.querySelector('svg'),layer=root.querySelector('.stack-blocks'),message=root.querySelector('.stack-message'),reset=root.querySelector('button');
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
     const NS='http://www.w3.org/2000/svg',FLOOR=193;
-    const homes=[52,131,210,289,368],colours=['#0585BA','#64317B','#B7287E','#4CAF50','orange'];
+    const homes=[52,131,210,289,368],colours=['#0585BA','#64317B','#B7287E','var(--green)','orange'];
     const shapes=[
       {name:'rectangle',width:60,height:28,top:60,path:'M-30-14H30V14H-30Z'},
       {name:'square',width:38,height:38,top:38,path:'M-19-19H19V19H-19Z'},

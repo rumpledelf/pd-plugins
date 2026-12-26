@@ -13,7 +13,7 @@
     for(let i=0;i<37;i++){
       const number=ORDER[i],a=i*STEP-STEP/2,b=i*STEP+STEP/2;
       const p=point(a,150),q=point(b,150),s=point(b,103),t=point(a,103);
-      const colour=number===0?'#4CAF50':RED.has(number)?'#C62828':'#333333';
+      const colour=number===0?'var(--green)':RED.has(number)?'#C62828':'#333333';
       rotor.appendChild(element('path',{d:'M'+p.x+' '+p.y+'A150 150 0 0 1 '+q.x+' '+q.y+'L'+s.x+' '+s.y+'A103 103 0 0 0 '+t.x+' '+t.y+'Z',fill:colour,stroke:'gainsboro','stroke-width':.8,'data-number':number}));
       const text=element('text',{x:180,y:47,fill:'white','font-size':13,'text-anchor':'middle','dominant-baseline':'middle',transform:'rotate('+(i*STEP)+' 180 180)'});
       text.textContent=number;rotor.appendChild(text);

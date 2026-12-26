@@ -7,7 +7,7 @@
     const status = root.querySelector('.hanoi-status');
     const score = root.querySelector('.hanoi-moves');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const names = ['Left', 'Middle', 'Right'], colors = ['#B7287E', '#0585BA', '#4CAF50', '#64317B'];
+    const names = ['Left', 'Middle', 'Right'], colors = ['#B7287E', '#0585BA', 'var(--green)', '#64317B'];
     const ns = 'http://www.w3.org/2000/svg';
     let stacks = [[4, 3, 2, 1], [], []], moves = 0, selected = null, pointer = null, motion = 0, busy = false;
     function top(index) { return stacks[index][stacks[index].length - 1]; }
